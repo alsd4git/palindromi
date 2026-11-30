@@ -1,8 +1,33 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
+  --background: #f7f3eb;
+  --foreground: #292330;
+  --muted: #625867;
+  --accent: #674080;
+  --surface: #fffdf8;
+  --border: #c9becf;
+  --input-border: #8d7a99;
+  --error-background: #fff0ee;
+  --error-foreground: #842e36;
+  --error-border: #bd666d;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #101014;
-  color: #f5f4f7;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #17131d;
+    --foreground: #f5edf7;
+    --muted: #c8bbcf;
+    --accent: #d3b3ec;
+    --surface: #211b29;
+    --border: #51425e;
+    --input-border: #9580a5;
+    --error-background: #371a21;
+    --error-foreground: #ffe9e9;
+    --error-border: #eaa9a9;
+  }
 }
 
 * {
@@ -11,7 +36,6 @@
 
 body {
   margin: 0;
-  min-width: 20rem;
 }
 
 .page {
@@ -21,12 +45,13 @@ body {
 }
 
 .hero {
-  max-width: 48rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
-  color: #b9a9ff;
+  color: var(--accent);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -34,14 +59,29 @@ body {
 }
 
 h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.18em;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.25rem, 8vw, 4.5rem);
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 5.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.mirror-word {
+  color: var(--accent);
+}
+
+.mirror-divider {
+  color: var(--muted);
 }
 
 .hero > p:last-child {
-  color: #c8c5d0;
+  max-width: 43rem;
+  margin-bottom: 0;
+  color: var(--muted);
   font-size: 1.125rem;
   line-height: 1.6;
 }
@@ -59,21 +99,26 @@ label {
 input {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #5e5a6b;
+  border: 1px solid var(--input-border);
   border-radius: 0.5rem;
-  background: #1d1b24;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
 
 input:focus-visible,
 a:focus-visible {
-  outline: 3px solid #b9a9ff;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
+.controls input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 .results {
-  color: #c8c5d0;
+  color: var(--muted);
 }
 
 .palindrome-list {
@@ -86,25 +131,26 @@ a:focus-visible {
 
 .palindrome-list li {
   padding: 0.85rem 1rem;
-  border: 1px solid #383441;
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
-  background: #1a181f;
+  background: var(--surface);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .entry-number {
   display: inline-block;
   min-width: 3rem;
-  color: #b9a9ff;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .error {
   padding: 1rem;
-  border: 1px solid #eaa9a9;
+  border: 1px solid var(--error-border);
   border-radius: 0.5rem;
-  background: #371a21;
-  color: #ffe9e9;
+  background: var(--error-background);
+  color: var(--error-foreground);
 }
 
 footer {
@@ -112,7 +158,7 @@ footer {
 }
 
 a {
-  color: #d0c4ff;
+  color: var(--accent);
 }
 
 @media (max-width: 36rem) {
