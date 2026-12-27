@@ -65,7 +65,8 @@ h1 {
   column-gap: 0.18em;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.75rem, 5.5vw, 3.75rem);
+  font-size: clamp(min(1.75rem, 14vw), 5.5vw, 3.75rem);
+  overflow-wrap: anywhere;
   font-weight: 400;
   line-height: 1.15;
 }

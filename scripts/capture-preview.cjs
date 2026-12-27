@@ -78,8 +78,15 @@ async function main() {
         await page.setViewportSize({ width, height: 820 });
         for (const textScale of [100, 200]) {
           await page.evaluate((percent) => { document.documentElement.style.fontSize = `${percent}%`; }, textScale);
-          const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: innerWidth }));
-          assert.ok(dimensions.scroll <= dimensions.viewport, `${scheme} ${width}px ${textScale}% text overflows`);
+          const overflow = await page.evaluate(() => {
+            const heading = document.querySelector('h1');
+            return {
+              heading: heading.scrollWidth > heading.clientWidth,
+              page: document.documentElement.scrollWidth > innerWidth,
+            };
+          });
+          assert.ok(!overflow.heading, `${scheme} ${width}px ${textScale}% title overflows`);
+          assert.ok(!overflow.page, `${scheme} ${width}px ${textScale}% text overflows`);
           widths.push({ width, textScale });
         }
         await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
